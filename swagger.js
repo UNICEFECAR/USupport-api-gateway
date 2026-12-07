@@ -1,7 +1,17 @@
 import swaggerAutogen from "swagger-autogen";
 
 const outputFile = "./swaggerOutput.json";
-const endpointsFiles = ["./routes/v1/*Router.js"];
+const endpointsFiles = [
+  "./routes/v1/AdminRouter.js",
+  "./routes/v1/ClientRouter.js",
+  "./routes/v1/EmailRouter.js",
+  "./routes/v1/MessagingRouter.js",
+  "./routes/v1/NotificationsRouter.js",
+  "./routes/v1/PaymentsRouter.js",
+  "./routes/v1/ProviderRouter.js",
+  "./routes/v1/UserRouter.js",
+  "./routes/v1/VideoRouter.js",
+];
 
 const HOST_URL = process.env.HOST_URL;
 
@@ -100,4 +110,4 @@ const doc = {
   },
 };
 
-swaggerAutogen(outputFile, endpointsFiles, doc);
+swaggerAutogen()(outputFile, endpointsFiles, doc);
