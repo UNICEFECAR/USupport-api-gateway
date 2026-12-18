@@ -169,5 +169,15 @@ export const MessagingSocket = (io) => {
 
       socket.to(getChatRoom(chatId, to)).emit("receive message", message);
     });
+
+    socket.on("messages read", (payload) => {
+      const { chatId, to, readerType } = payload || {};
+      if (!isValidTarget(chatId, to)) return;
+
+      socket.to(getChatRoom(chatId, to)).emit("messages read", {
+        readerType,
+        hasRead: true,
+      });
+    });
   });
 };
